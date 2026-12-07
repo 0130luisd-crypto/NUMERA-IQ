@@ -1,0 +1,23 @@
+NUMERA IQ — primera versión de estructura y almacenamiento
+
+ARCHIVOS
+- index.html: interfaz y navegación.
+- styles.css: diseño adaptable para teléfono.
+- app.js: base local, importación Excel, registro y respaldo.
+
+QUÉ HACE ESTA VERSIÓN
+1. Guarda cada sorteo completo en IndexedDB.
+2. Genera Pick 3 con los tres primeros dígitos, conservando ceros.
+3. Interpreta M y D como MEDIODÍA y N como NOCHE.
+4. Importa una hoja Excel organizada en pares de columnas por mes, comenzando en noviembre de 2023.
+5. Evita duplicados por fecha + horario.
+6. Permite exportar/restaurar un respaldo JSON.
+
+IMPORTANTE
+- La primera carga del lector Excel utiliza SheetJS desde Internet.
+- Los datos quedan guardados en el navegador/dispositivo donde se abre la app.
+- No borres los datos del sitio sin exportar antes un respaldo.
+- Esta es la base de registro e importación; todavía NO genera pronósticos.
+- Antes de usar la importación, revisa el resumen que muestra la app y confirma que la cantidad de registros y las fechas coinciden con el Excel.
+- El archivo Excel original no se modifica.
+- La app espera el orden de meses y pares de columnas que tiene Corridos_Florida_CORREGIDO.xlsx.

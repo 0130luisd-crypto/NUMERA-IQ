@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07152d">
+  <title>NUMERA IQ</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- SheetJS se utiliza para leer el Excel. La primera carga requiere Internet. -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">ANÁLISIS ESTADÍSTICO · FLORIDA</div>
+      <h1>NUMERA <span>IQ</span></h1>
+    </div>
+    <div class="status"><i></i> BASE LOCAL</div>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="hero card">
+        <p class="eyebrow">CENTRO DE CONTROL</p>
+        <h2>Tu histórico, organizado.</h2>
+        <p>Registra cada sorteo una sola vez. NUMERA IQ guarda el resultado completo y genera automáticamente su Pick 3.</p>
+        <div class="hero-stats">
+          <div><strong id="totalDraws">0</strong><span>Sorteos guardados</span></div>
+          <div><strong id="totalPick3">0</strong><span>Registros Pick 3</span></div>
+        </div>
+      </div>
+      <div class="section-head"><h3>Estado de la base de datos</h3></div>
+      <div class="card info-card">
+        <div class="info-row"><span>Histórico importado</span><b id="importStatus">Pendiente</b></div>
+        <div class="info-row"><span>Último sorteo registrado</span><b id="lastDraw">—</b></div>
+        <div class="info-row"><span>Almacenamiento</span><b>En este dispositivo</b></div>
+      </div>
+      <div class="notice">Los datos se guardan en este navegador. No borres los datos del sitio ni cambies de navegador sin exportar una copia de seguridad.</div>
+    </section>
+
+    <section id="register" class="view">
+      <div class="section-head"><h2>Registrar sorteo</h2><p>Una entrada actualiza las dos tablas.</p></div>
+      <form id="drawForm" class="card form-card">
+        <label>Fecha del sorteo<input id="drawDate" type="date" required></label>
+        <label>Horario<select id="drawTime" required><option value="MEDIODIA">Mediodía</option><option value="NOCHE">Noche</option></select></label>
+        <label>Resultado completo <small>Formato: 000*0000</small><input id="drawResult" type="text" inputmode="numeric" maxlength="8" placeholder="098*7456" pattern="[0-9]{3}\\*[0-9]{4}" required></label>
+        <div class="preview"><span>Pick 3 que se generará</span><strong id="pickPreview">---</strong></div>
+        <button class="primary" type="submit">Guardar sorteo</button>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+      <div class="notice">M y D se interpretan como el mismo horario: MEDIODÍA. N corresponde a NOCHE.</div>
+    </section>
+
+    <section id="statistics" class="view">
+      <div class="section-head"><h2>Estadísticas</h2><p>Resumen de los datos almacenados.</p></div>
+      <div class="grid-two">
+        <div class="card metric"><span>Mediodía</span><strong id="midCount">0</strong><small>sorteos</small></div>
+        <div class="card metric"><span>Noche</span><strong id="nightCount">0</strong><small>sorteos</small></div>
+      </div>
+      <div class="card info-card">
+        <h3>Integridad de registros</h3>
+        <p>La aplicación mantiene fecha, horario, resultado completo y Pick 3 vinculados en un único registro para evitar descuadres entre tablas.</p>
+        <p class="muted">Los pronósticos y patrones se incorporarán después de validar e implementar cada método acordado.</p>
+      </div>
+    </section>
+
+    <section id="patterns" class="view">
+      <div class="section-head"><h2>Patrones</h2><p>Módulo preparado para los métodos definidos.</p></div>
+      <div class="card method"><span class="tag">MÉTODO 01</span><h3>Haladera directa por Charada</h3><p>Correspondencias del 00 al 99, frecuencias, coincidencias y cadencias. Falta digitalizar y verificar la tabla completa.</p></div>
+      <div class="card method"><span class="tag">MÉTODO 02</span><h3>Espejos del Pick 3</h3><p>Espejo completo, espejo de decena y espejo de terminal, separados por horario y respetando las celdas de referencia acordadas.</p></div>
+      <div class="card method"><span class="tag">MÉTODO 03</span><h3>Códigos y corridos</h3><p>Multiplicadores 0.6852 y 0.4775, virajes y búsqueda de pares como fijos con medición de intervalos.</p></div>
+    </section>
+
+    <section id="predictions" class="view">
+      <div class="section-head"><h2>Pronósticos</h2><p>Este módulo se activará cuando terminemos de validar las reglas.</p></div>
+      <div class="card empty-state">
+        <div class="lock">◎</div>
+        <h3>Motor de análisis pendiente</h3>
+        <p>No se mostrarán números arbitrarios. Primero se implementarán los métodos acordados y se explicará de dónde sale cada resultado.</p>
+      </div>
+    </section>
+
+    <section id="import" class="view">
+      <div class="section-head"><h2>Importar histórico</h2><p>Importación inicial del archivo corregido.</p></div>
+      <div class="card form-card">
+        <label>Selecciona Corridos_Florida_CORREGIDO.xlsx<input id="excelFile" type="file" accept=".xlsx,.xls"></label>
+        <p class="muted">Se espera una hoja con los meses en pares de columnas Mediodía/Noche, comenzando en noviembre de 2023. Los valores M y D se normalizan como MEDIODÍA.</p>
+        <button id="analyzeFile" class="primary" type="button">Leer y validar archivo</button>
+        <div id="importPreview" class="preview-block"></div>
+        <button id="commitImport" class="primary" type="button" disabled>Guardar histórico en este dispositivo</button>
+        <p id="importMessage" class="message" aria-live="polite"></p>
+      </div>
+      <div class="card info-card">
+        <h3>Antes de importar</h3>
+        <p>La importación agrega los registros al almacenamiento local y evita duplicados por fecha y horario. No modifica tu archivo Excel original.</p>
+      </div>
+    </section>
+
+    <section id="data" class="view">
+      <div class="section-head"><h2>Datos guardados</h2><p>Registros más recientes.</p></div>
+      <div class="card table-card">
+        <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Horario</th><th>Completo</th><th>Pick 3</th></tr></thead><tbody id="recordsBody"><tr><td colspan="4">Todavía no hay registros.</td></tr></tbody></table></div>
+      </div>
+      <div class="button-row">
+        <button id="exportJson" class="secondary" type="button">Exportar respaldo</button>
+        <label class="secondary file-button">Restaurar respaldo<input id="restoreJson" type="file" accept=".json"></label>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-view="home"><span>⌂</span>Inicio</button>
+    <button class="nav-item" data-view="register"><span>＋</span>Registro</button>
+    <button class="nav-item" data-view="statistics"><span>▥</span>Estadísticas</button>
+    <button class="nav-item" data-view="patterns"><span>◇</span>Patrones</button>
+    <button class="nav-item" data-view="predictions"><span>◎</span>Pronósticos</button>
+  </nav>
+  <div class="utility-links"><button data-view="import">Importar histórico</button><button data-view="data">Ver datos / respaldo</button></div>
+  <script src="app.js"></script>
+</body>
+</html>
