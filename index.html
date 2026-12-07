@@ -43,7 +43,7 @@
       <form id="drawForm" class="card form-card">
         <label>Fecha del sorteo<input id="drawDate" type="date" required></label>
         <label>Horario<select id="drawTime" required><option value="MEDIODIA">Mediodía</option><option value="NOCHE">Noche</option></select></label>
-        <label>Resultado completo <small>Formato: 000*0000</small><input id="drawResult" type="text" inputmode="text" maxlength="8" placeholder="098*7456" pattern="[0-9]{3}\\*[0-9]{4}" required></label>
+        <label>Resultado completo <small>Formato: 000*0000</small><input id="drawResult" type="text" inputmode="text" maxlength="8" placeholder="098*7456" pattern="[0-9]{3}[*][0-9]{4}" required></label>
         <div class="preview"><span>Pick 3 que se generará</span><strong id="pickPreview">---</strong></div>
         <button class="primary" type="submit">Guardar sorteo</button>
         <p id="formMessage" class="message" aria-live="polite"></p>
