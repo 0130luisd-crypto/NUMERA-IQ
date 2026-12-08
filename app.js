@@ -808,7 +808,7 @@
     if (p.d === 1) {
       const y = p.m === 1 ? p.y - 1 : p.y;
       const m = p.m === 1 ? 12 : p.m - 1;
-      return {ok: true, date: isoOf(y, m, 1), time: "NOCHE", rule: "PRIMER_DIA"};
+      return {ok: true, date: isoOf(y, m, 1), time: "MEDIODIA", rule: "PRIMER_DIA"};
     }
     const prev = previousDay(p);
     const ty = prev.m === 1 ? prev.y - 1 : prev.y;
