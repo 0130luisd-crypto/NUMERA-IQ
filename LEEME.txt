@@ -1,0 +1,38 @@
+NUMERA IQ — proyecto consolidado
+
+ARCHIVOS
+- index.html: interfaz y navegación.
+- styles.css: diseño adaptable a teléfonos.
+- app.js: almacenamiento local, importación, registro y módulos analíticos.
+
+MÓDULOS
+1. Registro manual de resultados completos 000*0000 y generación de Pick 3.
+2. Importación del histórico Excel y prevención de duplicados por fecha/horario.
+3. Exportación y restauración de respaldo JSON.
+4. Estadísticas de fijos 00–99.
+5. Espejos con el mapa 0↔5, 1↔6, 2↔7, 3↔8, 4↔9.
+6. Haladera Directa por Charada (tabla incorporada en app.js).
+7. Tabla Anual y búsqueda de sorteo de referencia con reglas acordadas.
+8. Análisis de componentes y resultados posteriores al sorteo de referencia.
+9. Pares y virajes de corridos.
+10. Transiciones entre fijos.
+11. Detector de secuencias repetidas.
+12. Ciclos e intervalos de retorno.
+13. Relaciones entre fijos y destinos posteriores.
+14. Motor combinado con puntaje relativo y componentes visibles.
+15. Candidatos estadísticos y backtesting cronológico Top 5/Top 10.
+
+ALMACENAMIENTO Y SEGURIDAD
+- Se conserva DB_NAME = NUMERA_IQ_DB y DB_VERSION = 1.
+- Se conservan los object stores draws y meta.
+- Los módulos analíticos son de solo lectura: no eliminan ni reescriben el histórico.
+- Los datos permanecen en el navegador/dispositivo. Exporta respaldos periódicos.
+- No borres los datos del sitio ni cambies de navegador sin respaldo.
+
+IMPORTACIÓN
+- El lector Excel utiliza SheetJS desde CDN; la primera carga necesita conexión a Internet.
+- La importación agrega registros y evita duplicados por fecha + horario.
+- El archivo Excel original no se modifica.
+
+NOTA ESTADÍSTICA
+Los puntajes, relaciones, ciclos y backtesting describen el histórico. No son probabilidades garantizadas ni predicciones seguras. El backtesting evalúa candidatos usando solo datos anteriores a cada resultado de prueba.
