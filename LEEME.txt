@@ -1,0 +1,18 @@
+NUMERA IQ — ACTUALIZACIÓN DE ANÁLISIS HISTÓRICO ADAPTATIVO
+
+Cambios de esta versión:
+- Se eliminó el selector «Ventana reciente» del motor combinado.
+- El motor de fijos examina el histórico completo disponible para el horario seleccionado.
+- Se incorporó evaluación cronológica walk-forward: cada sorteo histórico se pronostica usando solo los sorteos anteriores; después se compara con el resultado real.
+- Los pesos de frecuencia, transición, espejo, ciclo y multiplicaciones ×0.6852 y ×0.4785 se ajustan según su rendimiento histórico observado.
+- El backtesting recorre todos los sorteos disponibles desde el registro 31; se eliminó el límite de pruebas máximas.
+- Los palés históricos se ordenan con coapariciones de todo el histórico, sin ventana reciente.
+- El panel principal de pronóstico conserva únicamente los cinco fijos y cinco palés. El panel técnico permanece separado y plegado.
+
+Seguridad de datos:
+- Se conserva NUMERA_IQ_DB y la versión/schema existente de IndexedDB.
+- El análisis consulta el histórico en modo lectura; no borra ni reescribe sorteos.
+- No borrar los datos del navegador al sustituir los archivos.
+
+Nota estadística:
+El aprendizaje ajusta pesos según resultados pasados; no puede garantizar bingos ni superar necesariamente el azar en sorteos futuros. Los resultados y porcentajes del backtesting son mediciones históricas, no probabilidades garantizadas.
